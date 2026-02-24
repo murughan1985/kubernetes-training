@@ -1,0 +1,63 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: helloworld-deployment
+spec:
+  replicas: 10
+  selector:
+    matchLabels:
+      app: helloworld
+  template:
+    metadata:
+      labels:
+        app: helloworld
+    spec:
+      containers:
+        - name: k8s-demo
+          image: arjunachari12/k8s-demo
+          ports:
+            - name: nodejs-port
+              containerPort: 3000
+          envFrom:
+            - configMapRef:
+                name: app-demo-config
+            - secretRef:
+                name: app-demo-secret
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: helloworld-service
+spec:
+  selector:
+    app: helloworld
+  ports:
+    - name: http
+      port: 80
+      targetPort: 3000
+  type: ClusterIP
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-demo-config
+data:
+  APP_NAME: "k8s-demo"
+  APP_ENV: "dev"
+  LOG_LEVEL: "info"
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: app-demo-secret
+type: Opaque
+stringData:
+  DB_USERNAME: "demo_user"
+  DB_PASSWORD: "demo_password"
