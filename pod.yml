@@ -8,11 +8,6 @@ spec:
       image: nginx
       ports:
         - containerPort: 80
-      envFrom:
-        - configMapRef:
-            name: app-demo-config
-        - secretRef:
-            name: app-demo-secret
       resources:
         requests:
           cpu: 100m
@@ -20,3 +15,4 @@ spec:
         limits:
           cpu: 500m
           memory: 512Mi
+
