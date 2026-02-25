@@ -5,6 +5,10 @@ This repo contains sample Kubernetes manifests:
 - `pod.yml`
 - `deployment-vars.yml`
 
+## Install kind 
+
+https://kind.sigs.k8s.io/docs/user/quick-start/
+
 ## 1) Install `kubectl` and Minikube
 
 ### Windows
@@ -109,3 +113,4 @@ Stop Minikube when done:
 
 Delete the Minikube cluster completely:
 - `minikube delete`
+
